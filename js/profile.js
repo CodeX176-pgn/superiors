@@ -107,7 +107,6 @@
      */
     function getFieldLabel(key) {
         const specialLabels = {
-            phone: "Phone",
             dateOfBirth: "Date of Birth",
             stateOfOrigin: "State of Origin",
             hobbies: "Hobbies",
@@ -370,39 +369,6 @@
                 "profileImage",
                 "socialMedia"
             ]);
-
-        /* --------------------------------------------------------
-           PHONE
-           -------------------------------------------------------- */
-
-        if (hasDisplayableValue(student.phone)) {
-            const phone =
-                formatProfileValue(
-                    student.phone
-                );
-
-            const phoneHref =
-                `tel:${phone.replace(
-                    /[^+\d]/g,
-                    ""
-                )}`;
-
-            rows.push(`
-                <tr>
-                    <th scope="row">
-                        Phone
-                    </th>
-                    <td>
-                        <a
-                            class="profile-value-link"
-                            href="${escapeHTML(phoneHref)}"
-                        >
-                            ${escapeHTML(phone)}
-                        </a>
-                    </td>
-                </tr>
-            `);
-        }
 
         /* --------------------------------------------------------
            SOCIAL MEDIA
